@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Potty Racers</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pegue o pato! Baixe o jogo para o computador.">
+<meta property="og:title" content="Potty Racers"><meta property="og:description" content="Pegue o pato! Abra no computador para baixar.">
+<meta property="og:image" content="https://lukz-vrl.github.io/potty-racers-jogo/voo.jpg">
+<style>
+@font-face{font-family:Lilita;src:url(LilitaOne.woff2)}
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.5 "Segoe UI",system-ui,sans-serif;color:#22304a;background:#fffdf5}
+header{background:#8fd0ff url(voo.jpg) center 70%/cover;min-height:66vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:26px;padding:5vh 16px 32px;text-align:center}
+h1{font:clamp(54px,10vw,112px)/1 Lilita,sans-serif;color:#ffd23f;margin:0;-webkit-text-stroke:14px #22304a;paint-order:stroke fill;transform:rotate(-3deg)}
+.go{font:clamp(30px,5vw,46px)/1.1 Lilita,sans-serif;color:#22304a;background:#ffd23f;border:6px solid #22304a;border-radius:26px;padding:22px 44px;text-decoration:none;box-shadow:0 9px 0 #22304a;cursor:pointer}
+.go:hover{background:#ffe07a}.go:active{transform:translateY(7px);box-shadow:0 2px 0 #22304a}
+.go:focus-visible{outline:5px solid #fff}
+.sub{background:#22304a;color:#fff;border-radius:14px;padding:6px 16px;margin:0}
+main{max-width:1000px;margin:auto;padding:36px 20px 60px}
+h2{font:36px/1.1 Lilita,sans-serif;text-align:center;margin:0 0 26px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+li{background:#fff;border:4px solid #22304a;border-radius:22px;padding:20px}
+li b.n{font:40px/1 Lilita,sans-serif;color:#2f7de1;display:block}
+kbd{font:inherit;font-weight:700;background:#e8f3ff;border-radius:7px;padding:1px 8px}
+.pc .so-cel,.cel .so-pc{display:none}
+</style></head><body class="pc">
+<header><h1>POTTY RACERS</h1>
+<a class="go so-pc" id="baixar" href="https://github.com/lukz-vrl/potty-racers-jogo/releases/latest/download/PottyRacers.exe">BAIXAR O JOGO</a>
+<p class="sub so-pc">Para computador com Windows · 106 MB</p>
+<button class="go so-cel" id="copiar">COPIAR O LINK</button>
+<p class="sub so-cel">O jogo é para computador. Abra este link lá.</p></header>
+<main class="so-pc"><h2 id="t">São só 3 passos</h2><ol>
+<li><b class="n">1</b>Clique em <kbd>BAIXAR O JOGO</kbd> e espere terminar. Se o navegador avisar, escolha <kbd>Manter</kbd>.</li>
+<li><b class="n">2</b>Abra o arquivo <kbd>PottyRacers</kbd>, na pasta Downloads. Não precisa instalar.</li>
+<li><b class="n">3</b>Apareceu uma tela azul do Windows? Clique em <kbd>Mais informações</kbd> e depois em <kbd>Executar assim mesmo</kbd>.</li>
+</ol></main>
+<script>
+if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))document.body.className='cel';
+document.getElementById('baixar').addEventListener('click',()=>{document.getElementById('t').textContent='Baixando! Agora siga os passos';setTimeout(()=>document.querySelector('main').scrollIntoView({behavior:'smooth'}),400)});
+document.getElementById('copiar').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='LINK COPIADO!'}catch{e.target.textContent=location.host+location.pathname;e.target.style.fontSize='18px'}});
+</script></body></html>
