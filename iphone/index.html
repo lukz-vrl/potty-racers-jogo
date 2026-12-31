@@ -36,7 +36,37 @@ p{margin:0;background:#22304a;color:#fff;border-radius:14px;padding:8px 18px;fon
 // O iPhone cala a página quando a chave lateral está no silencioso; assim ela toca como um jogo.
 if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch(e){}
 // Depois de uma ligação ou de trocar de aplicativo, o som do iPhone só volta com um toque.
-const sons=[],Som=window.AudioContext;
+// Tudo passa por um limitador no fim: sem ele, efeito forte em cima da musica estoura.
+const sons=[],Som=window.AudioContext,liga=AudioNode.prototype.connect;
+const saida=c=>{if(!c.fimDeLinha){const l=c.fimDeLinha=c.createDynamicsCompressor(),v=c.createGain();
+l.threshold.value=-3;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.12;v.gain.value=.82; // Desfaz o volume que o navegador soma sozinho.
+liga.call(l,v);liga.call(v,c.destination)}return c.fimDeLinha};
+AudioNode.prototype.connect=function(d,...a){return liga.call(this,d===this.context.destination&&sons.includes(this.context)?saida(this.context):d,...a)};
+// A musica toca aqui, fora do jogo: um quadro lento nao a interrompe. Tres partes na mesma batida; sfx.gd escolhe a musica e os volumes.
+window.Trilha={som:null,quer:'',mudo:false,acabou:false,vol:[1,1,0,0],
+toca(nome){this.quer=nome;this.acabou=false;this.busca(nome,1)},
+async busca(nome,vez){const c=sons[0];try{
+const abre=async p=>{const r=await fetch('musica/'+nome+'_'+p+'.mp3');if(!r.ok)throw r.status;const b=await r.arrayBuffer();
+// 32 mil pontos por segundo bastam para o celular e gastam um terco a menos de memoria.
+try{return await new OfflineAudioContext(1,1,/iPhone|iPad|Android/.test(navigator.userAgent)?32000:44100).decodeAudioData(b.slice(0))}catch(e){return c.decodeAudioData(b)}};
+const partes=await Promise.all(['ar','chao','fogo'].map(abre));if(this.quer!==nome||this.som&&this.som.nome===nome&&!this.acabou)return;
+this.solta();const s=this.som={nome,tudo:c.createGain(),g:[],f:[],em:c.currentTime+.05};s.tudo.gain.value=0;s.tudo.connect(c.destination);
+partes.forEach((b,k)=>{const f=c.createBufferSource(),g=c.createGain();f.buffer=b;g.gain.value=this.vol[k];f.connect(g);g.connect(s.tudo);f.start(s.em);s.f.push(f);s.g.push(g)});
+s.dito=[...this.vol.slice(0,3),0];s.f[0].onended=()=>{if(this.som===s)this.acabou=true}}
+catch(e){console.warn('musica',e);if(this.quer===nome&&vez<6)setTimeout(()=>this.quer===nome&&this.busca(nome,vez+1),4000*vez)}},
+solta(){const s=this.som;if(!s)return;this.som=null;s.f[0].onended=null;const t=sons[0].currentTime;s.tudo.gain.setTargetAtTime(0,t,.12);s.f.forEach(f=>{try{f.stop(t+.7)}catch(e){}});setTimeout(()=>s.tudo.disconnect(),900)},
+mexe(a,b,d,v){const s=this.som,n=this.vol;n[0]=a;n[1]=b;n[2]=d;n[3]=this.mudo?0:v;if(!s)return 0;const t=sons[0].currentTime;
+for(let k=0;k<4;k++)if(Math.abs(n[k]-s.dito[k])>.004){s.dito[k]=n[k];(k<3?s.g[k]:s.tudo).gain.setTargetAtTime(n[k],t,.025)}
+return Math.max(0,t-s.em)},
+cala(m){this.mudo=m},fim(){return this.acabou}};
+// Aba escondida: o som para junto com o jogo.
+document.addEventListener('visibilitychange',()=>sons.forEach(s=>{if(s.state!=='closed')(document.hidden?s.suspend():s.resume()).catch(()=>{})}));
+// Ritmo: em tela de 120 o celular desenha a 60, e um aparelho fraco a 30, pulando quadros inteiros. A tela diz quando; nada fica esperando em falso.
+{const pede=requestAnimationFrame.bind(window),passos=[];let alvo=/iPhone|iPad|Android/.test(navigator.userAgent)?60:0,tela=16.7,antes=0,fez=0;
+window.ritmo=n=>{alvo=n};
+window.requestAnimationFrame=f=>pede(function volta(t){if(t>antes){passos.push(t-antes);antes=t;if(passos.length>90){passos.sort((a,b)=>a-b);tela=Math.max(4,passos[18]);passos.length=0}}
+const pula=alvo?Math.max(1,Math.floor(1000/alvo/tela+.2)):1;
+if(pula>1&&t!==fez&&t-fez<(pula-.5)*tela)return pede(volta);fez=t;f(t)})}
 if(Som)window.AudioContext=class extends Som{constructor(...a){super(...a);sons.push(this)}};
 for(const e of['touchend','click'])addEventListener(e,()=>sons.forEach(s=>{if(s.state!=='running'&&s.state!=='closed')s.resume().catch(()=>{})}),true);
 // Tela 3x: o dobro de pontos ja fica nitido e custa menos da metade.
@@ -58,7 +88,7 @@ for(const e of['gesturestart','dblclick','contextmenu'])addEventListener(e,x=>x.
 </script>
 <script src="index.js"></script>
 <script>
-const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19204724,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
+const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4949084,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
 const diz=t=>{$('msg').hidden=!t;$('msg').textContent=t},erro=t=>{$('barra').hidden=true;$('jogar').hidden=true;diz(t)};
 if(falta.length)erro('Este navegador não consegue abrir o jogo. Atualize o celular e tente de novo.');
 else if(/iPhone/.test(navigator.userAgent)&&!navigator.standalone)diz('Tela cheia: Compartilhar > Adicionar à Tela de Início');
