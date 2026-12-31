@@ -39,11 +39,26 @@ if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch(e){}
 const sons=[],Som=window.AudioContext;
 if(Som)window.AudioContext=class extends Som{constructor(...a){super(...a);sons.push(this)}};
 for(const e of['touchend','click'])addEventListener(e,()=>sons.forEach(s=>{if(s.state!=='running'&&s.state!=='closed')s.resume().catch(()=>{})}),true);
+// Tela 3x: o dobro de pontos ja fica nitido e custa menos da metade.
+const nitidez=devicePixelRatio;if(nitidez>2)Object.defineProperty(window,'devicePixelRatio',{get:()=>2,configurable:true});
+// O Godot pergunta o estado do recorte varias vezes por quadro, e cada pergunta faz o jogo esperar a placa de video. Aqui a resposta sai na hora.
+{const P=WebGL2RenderingContext.prototype,{enable,disable,getParameter}=P,R=3089;
+P.enable=function(c){if(c===R)this.recorte=true;enable.call(this,c)};
+P.disable=function(c){if(c===R)this.recorte=false;disable.call(this,c)};
+P.getParameter=function(c){return c===R?!!this.recorte:getParameter.call(this,c)};
+// Ele tambem repete, a cada desenho, ligacoes que ja estao feitas: umas mil por quadro. As repetidas param aqui.
+const {bindVertexArray,deleteVertexArray,enableVertexAttribArray,disableVertexAttribArray,vertexAttribDivisor}=P;
+const mesa=g=>g.mesa||(g.mesa=g.mesa0={}),limpa=m=>m.liga===undefined?(m.liga=0,m.passo=[],m):m;
+P.bindVertexArray=function(v){this.mesa=v||this.mesa0||(this.mesa0={});bindVertexArray.call(this,v)};
+P.deleteVertexArray=function(v){if(v&&this.mesa===v)this.mesa=this.mesa0||(this.mesa0={});deleteVertexArray.call(this,v)};
+P.enableVertexAttribArray=function(i){const m=limpa(mesa(this));if(m.liga>>i&1)return;m.liga|=1<<i;enableVertexAttribArray.call(this,i)};
+P.disableVertexAttribArray=function(i){const m=limpa(mesa(this));if(!(m.liga>>i&1))return;m.liga&=~(1<<i);disableVertexAttribArray.call(this,i)};
+P.vertexAttribDivisor=function(i,d){const m=limpa(mesa(this));if((m.passo[i]||0)===d)return;m.passo[i]=d;vertexAttribDivisor.call(this,i,d)}}
 for(const e of['gesturestart','dblclick','contextmenu'])addEventListener(e,x=>x.preventDefault(),{passive:false});
 </script>
 <script src="index.js"></script>
 <script>
-const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19192428,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
+const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19201028,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
 const diz=t=>{$('msg').hidden=!t;$('msg').textContent=t},erro=t=>{$('barra').hidden=true;$('jogar').hidden=true;diz(t)};
 if(falta.length)erro('Este navegador não consegue abrir o jogo. Atualize o celular e tente de novo.');
 else if(/iPhone/.test(navigator.userAgent)&&!navigator.standalone)diz('Tela cheia: Compartilhar > Adicionar à Tela de Início');
