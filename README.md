@@ -1,7 +1,5 @@
-<p align="center"><img src="imagens/voo.jpg" width="760" alt="Potty Racers"></p>
+<p align="center"><img src="imagens/voo.jpg" width="760" alt="Quackfall"></p>
 
-**[JOGAR AGORA](https://lukz-vrl.github.io/potty-racers-jogo/)** no navegador do computador, sem baixar nada.
+**[JOGAR QUACKFALL](https://lukz-vrl.github.io/potty-racers-jogo/)** no celular ou no computador, sem instalar nada.
 
-Prefere o arquivo para Windows? [Baixe o PottyRacers.exe](https://github.com/lukz-vrl/potty-racers-jogo/raw/main/jogo/PottyRacers.exe) (106 MB). Ele não tem assinatura digital, então alguns computadores com Windows 11 não deixam abrir.
-
-No Android: [baixe o Quackfall](https://lukz-vrl.github.io/potty-racers-jogo/celular/) (47 MB).
+No Android também dá para [baixar o aplicativo](https://lukz-vrl.github.io/potty-racers-jogo/celular/) (48 MB).
