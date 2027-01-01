@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5cb8fa;touch-action:n
 body{position:fixed;inset:0}
 canvas{display:block;outline:none;touch-action:none}
 #recorte{position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-#capa,#gire{position:fixed;inset:0;background:#8fd0ff url(../imagens/voo.jpg) center 70%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(34px,5vh);text-align:center;padding:16px;font-family:L,sans-serif}
+#capa,#gire{position:fixed;inset:0;background:#8fd0ff url(../imagens/fundo.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(34px,5vh);text-align:center;padding:16px;font-family:L,sans-serif}
 #gire{display:none;background:#22304a;color:#fff;font-size:34px}
 #gire i{width:64px;height:112px;border:7px solid #ffd23f;border-radius:16px;animation:g 2s infinite}
 @keyframes g{0%,20%{transform:none}60%,100%{transform:rotate(90deg)}}
@@ -88,7 +88,7 @@ for(const e of['gesturestart','dblclick','contextmenu'])addEventListener(e,x=>x.
 </script>
 <script src="index.js"></script>
 <script>
-const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5576148,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
+const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5667540,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
 const diz=t=>{$('msg').hidden=!t;$('msg').textContent=t},erro=t=>{$('barra').hidden=true;$('jogar').hidden=true;diz(t)};
 if(falta.length)erro('Este navegador não consegue abrir o jogo. Atualize o celular e tente de novo.');
 else if(/iPhone/.test(navigator.userAgent)&&!navigator.standalone)diz('Tela cheia: Compartilhar > Adicionar à Tela de Início');
