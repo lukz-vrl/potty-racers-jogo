@@ -88,7 +88,7 @@ for(const e of['gesturestart','dblclick','contextmenu'])addEventListener(e,x=>x.
 </script>
 <script src="index.js"></script>
 <script>
-const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4941112,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
+const $=i=>document.getElementById(i),engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5120252,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
 const diz=t=>{$('msg').hidden=!t;$('msg').textContent=t},erro=t=>{$('barra').hidden=true;$('jogar').hidden=true;diz(t)};
 if(falta.length)erro('Este navegador não consegue abrir o jogo. Atualize o celular e tente de novo.');
 else if(/iPhone/.test(navigator.userAgent)&&!navigator.standalone)diz('Tela cheia: Compartilhar > Adicionar à Tela de Início');
